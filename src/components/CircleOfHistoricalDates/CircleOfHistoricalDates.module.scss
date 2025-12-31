@@ -1,0 +1,200 @@
+.circleContainer {
+  --circle-size: 530px;
+  --circle-top: 160px;
+  --number-size: 56px;
+  --dot-size: 6px;
+  --color-primary: #42567a;
+  --color-bg: #f5f6fa;
+  --title-top: 100px;
+  --title-padding: 4vw;
+  --title-size: clamp(38px, 5vw, 56px);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  width: 100%;
+  height: calc(100vh - 1px);
+  overflow: hidden;
+}
+
+.titleContainer {
+  display: flex;
+  align-items: center;
+  position: absolute;
+  padding-left: var(--title-padding);
+  left: 0;
+  top: var(--title-top);
+  width: 0;
+
+  &::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 10px; // Сдвиг вниз на 10px
+    bottom: 0;
+    width: 5px;
+    background: linear-gradient(to bottom, #3877ee, #ef5da8);
+  }
+
+  p {
+    font-style: normal;
+    font-weight: 700;
+    font-size: var(--title-size);
+    line-height: 1;
+    color: #42567a;
+    margin-bottom: 5px;
+  }
+}
+.circle {
+  width: var(--circle-size);
+  height: var(--circle-size);
+  position: absolute;
+  top: var(--circle-top);
+  z-index: 3;
+  display: flex;
+  border-radius: 50%;
+  border: 1px solid rgba(66, 86, 122, 0.2);
+}
+
+.numberWrapper {
+  --active-width: var(--number-size);
+  --inactive-width: var(--dot-size);
+
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  border-radius: 50%;
+  transform-origin: center;
+  will-change: transform;
+}
+
+.number {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background: var(--color-bg);
+  transition: all 0.2s ease-in-out;
+}
+
+.numberWrapper.active .number {
+  width: var(--active-width);
+  height: var(--active-width);
+  border: 1px solid rgba(66, 86, 122, 0.5);
+  font: 400 20px/30px sans-serif;
+  color: var(--color-primary);
+  z-index: 2;
+}
+
+.numberWrapper.active .number:hover {
+  transform: scale(1.1);
+}
+
+.numberWrapper.inactive .number {
+  width: var(--inactive-width);
+  height: var(--inactive-width);
+  background: var(--color-primary);
+  opacity: 0.6;
+  border: none;
+  color: var(--color-primary);
+}
+
+.numberWrapper.inactive .number:hover {
+  opacity: 1;
+  width: var(--active-width);
+  height: var(--active-width);
+  background: var(--color-bg);
+  border: 1px solid rgba(66, 86, 122, 0.5);
+  z-index: 2;
+}
+
+.numberContent {
+  opacity: 0;
+  transform: scale(0.8);
+  width: auto;
+  height: auto;
+  overflow: hidden;
+  font-weight: bold;
+  font-size: 14px;
+  color: var(--color-primary);
+  transition: all 0.2s ease-in-out;
+}
+
+.numberWrapper.active .numberContent,
+.numberWrapper.inactive .number:hover .numberContent {
+  opacity: 1;
+  transform: scale(1);
+  overflow: visible;
+}
+
+.informationTitle {
+  position: absolute;
+  top: 10px;
+  left: 70px;
+  max-width: 200px;
+  font: 700 clamp(17px, 2vw, 20px) / 30px sans-serif;
+  color: var(--color-primary);
+  z-index: 4;
+  animation: simpleFadeIn 0.4s ease 0.4s forwards;
+}
+
+@media (max-width: 1024px) {
+  .circleContainer {
+    --circle-size: 350px;
+    --number-size: 44px;
+    --dot-size: 5px;
+    --title-size: clamp(24px, 4vw, 44px);
+  }
+
+  .numberWrapper.active .number {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .numberContent {
+    font-size: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .circle {
+    display: none;
+  }
+
+  .titleContainer {
+    --title-padding: 0;
+    --title-top: 50px;
+  }
+
+  .titleContainer::before {
+    display: none;
+  }
+
+  .circleContainer {
+    --number-size: 40px;
+    --dot-size: 4px;
+  }
+
+  .numberWrapper.active .number {
+    font-size: 14px;
+    line-height: 20px;
+  }
+}
+
+@media (max-height: 600px) {
+  .circleContainer {
+    --circle-top: 100px;
+  }
+}
+
+@media (max-height: 400px) {
+  .circleContainer {
+    --circle-size: 220px;
+    --circle-top: 60px;
+    bottom: 10vh;
+  }
+}

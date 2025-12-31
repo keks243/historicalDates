@@ -1,0 +1,108 @@
+.controls {
+    --button-size: 40px;
+    --button-size-tablet: 36px;
+    --button-size-mobile-md: 32px;
+    --button-size-mobile-sm: 28px;
+    --icon-size-tablet: 16px;
+    --icon-size-mobile-md: 14px;
+    --icon-size-mobile-sm: 12px;
+    --color-primary: #42567A;
+    --color-bg: #f4f5f9;
+    --controls-left: 80px;
+    --controls-bottom: 25%;
+    --gap: 20px;
+    
+    position: absolute;
+    left: var(--controls-left);
+    bottom: var(--controls-bottom);
+    display: flex;
+    flex-direction: column;
+    gap: var(--gap);
+    z-index: 2;
+}
+
+.counter {
+    font: 400 14px/18px sans-serif;
+    color: var(--color-primary);
+}
+
+.buttons {
+    display: flex;
+    gap: var(--gap);
+}
+
+.arrowButton {
+    width: var(--button-size);
+    height: var(--button-size);
+    border-radius: 50%;
+    border: 1px solid rgb(66, 86, 122, 50%);
+    background: var(--color-bg);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+
+    &:hover {
+        background: white;
+        border: 1px solid rgb(66, 86, 122, 100%);
+        
+        svg {
+            stroke: var(--color-primary);
+        }
+    }
+
+    &:active {
+        transform: scale(0.95);
+        background: white;
+    }
+
+    svg {
+        stroke: var(--color-primary);
+        transition: stroke 0.2s ease;
+    }
+}
+
+@media (max-width: 1024px) {
+    .controls{
+        --controls-bottom: 30%
+    }
+    .arrowButton {
+        width: var(--button-size-tablet);
+        height: var(--button-size-tablet);
+        
+        svg {
+            width: var(--icon-size-tablet);
+            height: var(--icon-size-tablet);
+        }
+    }
+}
+
+@media (max-width: 768px) {
+    .arrowButton {
+        width: var(--button-size-mobile-md);
+        height: var(--button-size-mobile-md);
+        
+        svg {
+            width: var(--icon-size-mobile-md);
+            height: var(--icon-size-mobile-md);
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .controls{
+        --controls-bottom: 20px;
+        --controls-left: 0;
+        --gap: 10px;
+    }
+    .arrowButton {
+        width: var(--button-size-mobile-sm);
+        height: var(--button-size-mobile-sm);
+        
+        svg {
+            width: var(--icon-size-mobile-sm);
+            height: var(--icon-size-mobile-sm);
+        }
+    }
+}

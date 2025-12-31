@@ -1,0 +1,87 @@
+.datesContainer {
+  --date-gap: 100px;
+  --date-top: 350px;
+  --font-size-base: clamp(50px, 10vw, 200px);
+  --font-size-tablet: 56px;
+  --color-start: #5d5fef;
+  --color-end: #ef5da8;
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: absolute;
+  top: var(--date-top);
+  z-index: 2;
+  gap: var(--date-gap);
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.dateWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.date {
+  position: relative;
+  will-change: transform, opacity;
+  font: 700 var(--font-size-base) / 160px sans-serif;
+
+  &.startDate {
+    color: var(--color-start);
+  }
+
+  &.endDate {
+    color: var(--color-end);
+  }
+
+  &.digitChange {
+    animation: digitFlash 0.15s ease;
+  }
+}
+
+@keyframes digitFlash {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+    transform: scale(1.05);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1024px) {
+  .datesContainer {
+    --date-top: 255px;
+    --date-gap: 20px;
+  }
+
+  .date {
+    font-size: var(--font-size-tablet);
+  }
+}
+
+@media (max-width: 480px) {
+  .datesContainer {
+    --date-gap: 20px;
+    --date-top: 100px;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .date {
+    font-size: var(--font-size-tablet);
+  }
+}

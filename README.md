@@ -1,2 +1,4 @@
-# historicalDates
-Test task for Only Digital
+# Для запуска проекта выполните следующие действия:
+1. ## npm install - установка зависимостей
+2. ## npm run start - запуск проекта
+## После запуска откроется браузер с адресом: http://localhost:8080 
